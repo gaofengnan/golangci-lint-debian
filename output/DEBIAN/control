@@ -1,10 +1,10 @@
 Source: golangci-lint
 Section: golang
 Priority: optional
-Maintainer: Dario Griffo <dariogriffo@gmail.com>
+Maintainer: Fengnan Gao <gao.fengnan@gmail.com>
 Homepage: https://golangci-lint.run/
 Package: golangci-lint
-Version: golangci_lint_VERSION-BUILD_VERSION~griffo
+Version: golangci_lint_VERSION-BUILD_VERSION~gaofn
 Architecture: SUPPORTED_ARCHITECTURES
 Suggests: golang-go
 Description: fast linters runner for Go

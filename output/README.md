@@ -2,6 +2,8 @@
 
 # golangci-lint
 
+> Fork of [dariogriffo/golangci-lint-debian](https://github.com/dariogriffo/golangci-lint-debian) (MIT); the original packaging is by Dario Griffo. Served at [deb.gaofn.xyz](https://deb.gaofn.xyz) for Debian 12 (bookworm) and 13 (trixie).
+
 **Fast linters runner for Go.**
 
 ![GitHub Release](https://img.shields.io/github/v/release/golangci/golangci-lint?display_name=tag&color=%23a6a)
