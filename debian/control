@@ -1,0 +1,25 @@
+Source: golangci-lint
+Section: golang
+Priority: optional
+Maintainer: Dario Griffo <dariogriffo@gmail.com>
+Build-Depends: debhelper-compat (= 13), wget, ca-certificates
+Standards-Version: 4.6.2
+Homepage: https://golangci-lint.run/
+Rules-Requires-Root: no
+
+Package: golangci-lint
+Architecture: amd64 arm64 armel armhf i386 loong64 ppc64el riscv64 s390x
+Depends: ${misc:Depends}
+Suggests: golang-go
+Description: fast linters runner for Go
+ golangci-lint runs dozens of Go linters (staticcheck, govet, errcheck,
+ gosec, revive and more) in parallel over a Go module, with caching, a
+ single YAML configuration file and one combined report. It also formats
+ code with gofmt, gofumpt, goimports and other formatters ("golangci-lint
+ fmt") and integrates with editors and CI.
+ .
+ A Go toolchain is required at run time: golangci-lint calls the "go"
+ command to load packages, so "go" must be on PATH. Any Go install works,
+ the golang-go package or a toolchain from go.dev, but it must be at least
+ the Go version the linted module declares in its go.mod. golang-go is
+ only suggested, so a newer Go installed outside apt is not shadowed.

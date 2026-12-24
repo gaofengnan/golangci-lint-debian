@@ -1,0 +1,52 @@
+#!/usr/bin/make -f
+DEB_HOST_ARCH ?= $(shell dpkg-architecture -qDEB_HOST_ARCH)
+GOLANGCI_LINT_VERSION := $(shell dpkg-parsechangelog -S Version | sed 's/[-~].*//')
+
+# Debian architecture -> upstream's asset suffix (see build_debian.sh):
+# 386, ppc64le, armv7 for armhf and armv6 for armel.
+ifeq ($(DEB_HOST_ARCH),i386)
+UPSTREAM_ARCH := 386
+else ifeq ($(DEB_HOST_ARCH),ppc64el)
+UPSTREAM_ARCH := ppc64le
+else ifeq ($(DEB_HOST_ARCH),armhf)
+UPSTREAM_ARCH := armv7
+else ifeq ($(DEB_HOST_ARCH),armel)
+UPSTREAM_ARCH := armv6
+else
+UPSTREAM_ARCH := $(DEB_HOST_ARCH)
+endif
+GOLANGCI_LINT_RELEASE := golangci-lint-$(GOLANGCI_LINT_VERSION)-linux-$(UPSTREAM_ARCH)
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+
+override_dh_auto_build:
+	@case "$(DEB_HOST_ARCH)" in \
+		amd64|arm64|armel|armhf|i386|loong64|ppc64el|riscv64|s390x) ;; \
+		*) echo "Unsupported architecture: $(DEB_HOST_ARCH)"; exit 1 ;; \
+	esac; \
+	echo "Downloading $(GOLANGCI_LINT_RELEASE).deb..."; \
+	wget -q "https://github.com/golangci/golangci-lint/releases/download/v$(GOLANGCI_LINT_VERSION)/$(GOLANGCI_LINT_RELEASE).deb"; \
+	dpkg-deb -x "$(GOLANGCI_LINT_RELEASE).deb" "$(GOLANGCI_LINT_RELEASE)"; \
+	rm -f "$(GOLANGCI_LINT_RELEASE).deb"; \
+	[ -f "$(GOLANGCI_LINT_RELEASE)/usr/bin/golangci-lint" ] || { echo "Unexpected package layout: $(GOLANGCI_LINT_RELEASE)/usr/bin/golangci-lint not found"; exit 1; }
+
+# The static binary from upstream's .deb, at the same path as there.
+override_dh_auto_install:
+	install -D -m 755 "$(GOLANGCI_LINT_RELEASE)/usr/bin/golangci-lint" debian/golangci-lint/usr/bin/golangci-lint
+
+override_dh_auto_test:
+
+override_dh_auto_clean:
+	rm -rf golangci-lint-*-linux-* || true
+
+# Prebuilt upstream binary: keep it as shipped (dh_dwz aborts on Go binaries)
+override_dh_strip:
+
+override_dh_dwz:
+
+override_dh_shlibdeps:
+
+override_dh_makeshlibs:

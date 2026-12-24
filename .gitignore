@@ -1,0 +1,17 @@
+# .deb Packages
+*.deb
+
+# Source packages
+*.dsc
+*.orig.tar.gz
+*.debian.tar.xz
+
+# Downloaded / extracted upstream release artifacts
+golangci-lint-*-linux-*/
+golangci-lint-*/
+/usr/
+/DEBIAN/
+
+.idea/*
+.DS_Store
+/t/
